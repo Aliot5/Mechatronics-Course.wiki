@@ -86,4 +86,115 @@ For this part we have a well dataset that has 19 classes and 1408 image from thi
 
 _**3.2.Why augmentation?**_
 
-As you see 
+* As you see the number of class photos is unbalanced and we can use data augmentation to fix this.
+* It is also possible to make the model more resistant to noise.
+* And increase the number of photos.
+* Reducing overfitting.
+
+_**3.3.augmentation in this project:**_
+
+In this project we use two kind of augmentation which include _**rotation**_ and _**bounding box noise**_.
+**Rotation: ** between -15 degree to +15 degree.
+**Bounding box noise: ** up to 5% of pixels
+
+Maybe a little camera angle change, and the objects may rotate a little, thus protecting the system against these events 
+We made the system resistant to noise and the camera's accuracy may be a little too low or too high It resists mistakes.
+
+
+
+_**4.Object detection**_
+
+_**4.1.Choosing_YOLO**_
+
+In this part according to your tasks you can choose one of the YOLO's version and then get the related link from Roboflow.com and use it in code.
+
+_**4.2.Use_YOLO**_
+I choose YOLOv5 for this project and i would use it in code.
+
+_**4.3.YOLO_Results**_
+After run the code with 50 epochs we got this scale:
+![image](https://github.com/user-attachments/assets/c4f0282f-5575-4213-8e2d-4bddd6998963)
+
+That show us this results:
+
+* **Class: **
+This column lists the different object classes that the model was trained to detect, such as "banana," "biscuit," "cup-laying," etc. The first row labeled "all" aggregates the results across all classes.
+
+* **Images: **
+This column shows the number of images used in the evaluation (212 images in this case).
+
+* **Instances: **
+The number of individual objects (instances) of each class present in the evaluation dataset. For example, there are 191 instances of the "tea" class.
+
+* **P (Precision): **
+Precision is the ratio of correctly predicted positive observations to the total predicted positives. Higher precision means fewer false positives. The precision for each class is listed here.
+
+* **R (Recall): **
+Recall is the ratio of correctly predicted positive observations to all observations in the actual class. Higher recall means fewer false negatives.
+
+* **mAP50 (Mean Average Precision at IoU 0.50): **
+This is the mean average precision at a specific Intersection over Union (IoU) threshold of 0.50. It measures how well the model is at correctly identifying the objects at this overlap threshold.
+
+* **mAP50-95 (Mean Average Precision at IoU 0.50 to 0.95): **
+This is a more stringent metric that averages the precision across multiple IoU thresholds (from 0.50 to 0.95). It provides a comprehensive measure of the model's detection performance.
+
+And in the all, section we can see a general analysis of the system.
+
+![image](https://github.com/user-attachments/assets/41b3f913-8fc1-484d-970a-9848b22fcddd)
+
+The reason for the difference in accuracy and other criteria for each of the classes is due to various factors, for example, lack of 
+There is a balance in the number of data, or the appearance of some classes are similar to each other, or there is a lot of difference in appearance 
+A class from the rest of the classes or the existence of diversity in the photos of a class or even the complexity of one 
+Class has caused these differences in results for different classes.
+
+For 50 epochs we have this results:
+
+_**mAP:**_
+
+![image](https://github.com/user-attachments/assets/8e4c1fba-e9d6-48d5-bd0b-30efbb2d50c9)
+
+_**Precision:**_
+
+![image](https://github.com/user-attachments/assets/ee8ade3f-d50c-49fb-a4d9-829cb445067f)
+
+_**Recall:**_
+
+![image](https://github.com/user-attachments/assets/81215699-b342-4fd6-9cad-f99d7e816d8c)
+
+As you can see in the pictures above, at first the accuracy and other criteria show small values, but 
+After more photos, they will improve.
+
+_**4.4.Train_Time**_
+
+Average time consumption for each epoch is 30s.
+
+![image](https://github.com/user-attachments/assets/fd40a3d8-f4e1-4de6-a1db-16d77be169c0)
+
+Total time consumption for all 50 epochs is about 27min.
+
+![image](https://github.com/user-attachments/assets/1dc7bfac-14ed-4922-bfda-957844b2ea9a)
+
+_**4.5.Test_input**_
+
+Now we want to check model with test inputs.
+Some examples of test data are as follows:
+
+![image](https://github.com/user-attachments/assets/c24582a1-db13-42c3-8b2b-a0200b0e1880)
+
+![image](https://github.com/user-attachments/assets/d515e2e5-31c8-41dc-a440-5dbf248385c0)
+
+![image](https://github.com/user-attachments/assets/1c9ccc70-20e8-4db6-b137-6069d1a5abbe)
+
+![image](https://github.com/user-attachments/assets/fffc0d01-fcc0-426b-aa74-03d09e98b3ea)
+
+As you see some examples has wrong outputs.
+In general, the main reason for misdiagnosis can be the presence of similar objects, or the presence of overlap in the images can also cause mistakes in the result.
+
+
+
+
+_**5.Object_Segmentation**_
+
+_**5.1.Import_SAM**_
+
+First we should import SAM fo
