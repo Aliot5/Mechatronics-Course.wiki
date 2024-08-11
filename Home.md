@@ -1,19 +1,19 @@
 # **Welcome to the Mechatronics-Course.**
 
-in th1. is project we want to get to know YOLO and use deep learning  in the realm of object detection to propose.
+In this project we want to get to know YOLO and use deep learning  in the realm of object detection to propose.
 Only Look Once (YOLO) proposes using an end-to-end neural network that makes predictions of bounding boxes and class probabilities all at once.
 
-perform detection since previous research showcased that adding convolution and connected layers to a pre-trained network improves performance. YOLO’s final fully connected layer predicts both class probabilities and bounding box coordinates.
-
-![image](https://github.com/user-attachments/assets/87afd68c-ed62-42f1-9a43-3cc2ac26cfb4)
-
-evaluation of deep was shown in the diagram below
+Evaluation of deep was shown in the diagram below
 
 ![YOLO](https://github.com/user-attachments/assets/de5c98e8-7263-40a1-9b98-c473d056c90a)
 
+Perform detection since previous research showcased that adding convolution and connected layers to a pre-trained network improves performance. YOLO’s final fully connected layer predicts both class probabilities and bounding box coordinates.
+
+![image](https://github.com/user-attachments/assets/87afd68c-ed62-42f1-9a43-3cc2ac26cfb4)
 
 
-**1. YOLO different versions**
+
+### **1. YOLO different versions**
 
 The progress of YOLO has been as follows:
 
@@ -33,7 +33,7 @@ YOLOv4 incorporated several new techniques, including _**bag of freebies**_ (BoF
 
 **YOLOv4 vs YOLOv5:**
 
-making it more accessible for real-world applications.
+Making it more accessible for real-world applications.
 
 **YOLOv5 vs YOLOv6:**
 
@@ -47,19 +47,23 @@ YOLOv7 focused on _**optimizing the architecture**_ further by introducing techn
 
 YOLOv8 introduced a modular design and improved neural architecture search (NAS). The modular approach in YOLOv8 allows for easier customization, enabling users to modify the architecture based on specific needs, such as balancing speed and accuracy.
 
-finally You can choose the most suitable version of YOLO for your work according to your type of use.
+Finally You can choose the most suitable version of YOLO for your work according to your type of use.
 
 
 
-**2.mAP score:**
+### **2.mAP score:**
 
-**Precision:**  It measures how many of the detected objects are actually correct. The ratio of true positive detections to the total number of detections (true positives + false positives).
+**Precision:**  
+It measures how many of the detected objects are actually correct. The ratio of true positive detections to the total number of detections (true positives + false positives).
 
-**Recall:**  It measures how many of the actual objects were correctly detected. The ratio of true positive detections to the total number of actual objects (true positives + false negatives). It measures how many of the actual objects were correctly detected.
+**Recall:**  
+It measures how many of the actual objects were correctly detected. The ratio of true positive detections to the total number of actual objects (true positives + false negatives). It measures how many of the actual objects were correctly detected.
 
-**AP:** AP is calculated by measuring the area under the Precision-Recall curve, that a Precision-Recall (PR) curve is plotted by varying the confidence threshold of the model’s detections.
+**AP:** 
+AP is calculated by measuring the area under the Precision-Recall curve, that a Precision-Recall (PR) curve is plotted by varying the confidence threshold of the model’s detections.
 
-**mAP:** finally mAP is average of all of the APs that calculated in the last part.
+**mAP:** 
+Finally mAP is average of all of the APs that calculated in the last part.
 
 ![image](https://github.com/user-attachments/assets/d2ea05f9-26b2-44a1-a985-9c83f7eab360)
 
@@ -72,7 +76,7 @@ finally You can choose the most suitable version of YOLO for your work according
 * Benchmarking and Comparison
 
 
-_**3.project datasets**_
+### _**3.project datasets**_
 
 
 _**3.1.Dataset analysis**_
@@ -102,7 +106,7 @@ We made the system resistant to noise and the camera's accuracy may be a little 
 
 
 
-_**4.Object detection**_
+### _**4.Object detection**_
 
 _**4.1.Choosing_YOLO**_
 
@@ -193,8 +197,41 @@ In general, the main reason for misdiagnosis can be the presence of similar obje
 
 
 
-_**5.Object_Segmentation**_
+### _**5.Object_Segmentation**_
 
 _**5.1.Import_SAM**_
 
-First we should import SAM fo
+To use SAM, it must be imported first.
+And we use FastSAM in this project.
+
+_**5.2.Using_FastSAM**_
+
+Now we want to pass the data we gave to YOLO to sam and observe the results.
+The results of some data are as follows:
+
+![image](https://github.com/user-attachments/assets/79b23988-0df1-4d8f-a906-d431cb2275d3)
+
+![image](https://github.com/user-attachments/assets/cfd569bb-c17a-455d-bc58-807bbfd19ffc)
+
+![image](https://github.com/user-attachments/assets/241e0382-5063-4cbb-b0ab-03d7803619cf)
+
+### _**6.Grasp point generation**_
+
+In this part, we want to grasp the object by the robot, for this we need to know from which points We use lifting and in this question we want to find these points.
+
+At first we convert image from RGB to Gray and make them to binary like this:
+
+![image](https://github.com/user-attachments/assets/eba409f0-91d8-4479-ad35-bdcd8524967f)
+
+Now we can make boundary box around objects and also find angle, center and corners. Then we can find grasp points we know center and angle of object so we can draw a line like this:
+
+![image](https://github.com/user-attachments/assets/fac234e4-0370-43f8-925a-f9a78fe2762c)
+
+After all we have this results:
+
+![image](https://github.com/user-attachments/assets/2f1eb74b-3727-4251-b82b-4b9bf365a7a3)
+
+
+## conclusion
+In this project we tried to work in the field of deep learning and get to know a little about YOLO types and then use them, and we also got to know the SAM function, and finally, we finished the project by doing a task that was defining the grasp points.
+In general, it can be said that in this project, we got to know the topics of classification, training, segmentation, and grasping.
